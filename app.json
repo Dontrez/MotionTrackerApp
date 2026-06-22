@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Motion Tracker",
+    "slug": "motion-tracker-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#1E1B2E"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.motiontracker"
+    },
+    "android": {
+      "package": "com.example.motiontracker",
+      "permissions": ["android.permission.BODY_SENSORS"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

@@ -1,15 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import HomeScreen from './screens/HomeScreen';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Motion Tracker - coming soon</Text>
-    </View>
-  );
+  return <HomeScreen />;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  text: { fontSize: 18 },
-});

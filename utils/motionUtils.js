@@ -44,3 +44,29 @@ export class StepDetector {
     this.lastStepTime = 0;
   }
 }
+
+/**
+ * Detects a "shake" gesture: a sharp spike in acceleration magnitude
+ * above a high threshold, debounced so a single shake doesn't fire
+ * multiple times.
+ */
+export class ShakeDetector {
+  constructor(threshold = 2.5, debounceMs = 1000, onShake = () => {}) {
+    this.threshold = threshold;
+    this.debounceMs = debounceMs;
+    this.onShake = onShake;
+    this.lastShakeTime = 0;
+  }
+
+  addSample(data) {
+    const magnitude = getMagnitude(data);
+    const now = Date.now();
+
+    if (magnitude > this.threshold && now - this.lastShakeTime > this.debounceMs) {
+      this.lastShakeTime = now;
+      this.onShake();
+      return true;
+    }
+    return false;
+  }
+}

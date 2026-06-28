@@ -1,6 +1,37 @@
 import React from 'react';
+import { Text } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StatusBar } from 'expo-status-bar';
+
 import HomeScreen from './screens/HomeScreen';
+import CompassScreen from './screens/CompassScreen';
+
+const Tab = createBottomTabNavigator();
+
+const TAB_ICONS = {
+  Home: '📈',
+  Compass: '🧭',
+};
 
 export default function App() {
-  return <HomeScreen />;
+  return (
+    <NavigationContainer>
+      <StatusBar style="light" />
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          headerShown: false,
+          tabBarActiveTintColor: '#7C6FE8',
+          tabBarInactiveTintColor: '#6E6894',
+          tabBarStyle: { backgroundColor: '#1E1B2E', borderTopColor: '#3D3860' },
+          tabBarIcon: ({ color }) => (
+            <Text style={{ fontSize: 18, color }}>{TAB_ICONS[route.name]}</Text>
+          ),
+        })}
+      >
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Compass" component={CompassScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
 }

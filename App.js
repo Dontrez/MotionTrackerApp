@@ -6,14 +6,24 @@ import { StatusBar } from 'expo-status-bar';
 
 import HomeScreen from './screens/HomeScreen';
 import CompassScreen from './screens/CompassScreen';
+import HistoryScreen from './screens/HistoryScreen';
 
 const Tab = createBottomTabNavigator();
 
+// Simple emoji icons keep this dependency-free — no icon font/library needed.
 const TAB_ICONS = {
   Home: '📈',
   Compass: '🧭',
+  History: '🗓️',
 };
 
+/**
+ * App
+ *
+ * Root component. Sets up bottom-tab navigation between the three
+ * screens: live motion tracking (steps + shakes), the compass, and
+ * persisted step history.
+ */
 export default function App() {
   return (
     <NavigationContainer>
@@ -31,6 +41,7 @@ export default function App() {
       >
         <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name="Compass" component={CompassScreen} />
+        <Tab.Screen name="History" component={HistoryScreen} />
       </Tab.Navigator>
     </NavigationContainer>
   );

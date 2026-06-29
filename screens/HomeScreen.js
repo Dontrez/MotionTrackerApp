@@ -6,6 +6,7 @@ import SensorReadout from '../components/SensorReadout';
 import StepCounter from '../components/StepCounter';
 import ShakeAlert from '../components/ShakeAlert';
 import { StepDetector, ShakeDetector, getMagnitude } from '../utils/motionUtils';
+import { saveTodaySteps } from '../utils/stepHistory';
 
 const UPDATE_INTERVAL_MS = 100;
 
@@ -61,6 +62,17 @@ export default function HomeScreen() {
     }
     setIsTracking(false);
   }, []);
+
+  // Persist today's step count whenever it changes, debounced so we're
+  // not hitting AsyncStorage on every single sample.
+  const saveTimeoutRef = useRef(null);
+  useEffect(() => {
+    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+    saveTimeoutRef.current = setTimeout(() => {
+      saveTodaySteps(steps);
+    }, 500);
+    return () => clearTimeout(saveTimeoutRef.current);
+  }, [steps]);
 
   const magnitude = getMagnitude(data);
 

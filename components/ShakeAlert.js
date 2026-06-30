@@ -1,6 +1,13 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
+/**
+ * ShakeAlert
+ * Shows the total number of shake gestures detected, and briefly
+ * highlights when a shake just occurred.
+ * @param {number} shakeCount - total shakes detected
+ * @param {boolean} justShaken - true for a brief moment right after a shake
+ */
 export default function ShakeAlert({ shakeCount, justShaken }) {
   return (
     <View style={[styles.card, justShaken && styles.cardActive]}>

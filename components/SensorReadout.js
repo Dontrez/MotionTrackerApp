@@ -3,17 +3,24 @@ import { View, Text, StyleSheet } from 'react-native';
 
 /**
  * SensorReadout
- * Displays the raw X/Y/Z accelerometer values and the derived magnitude.
+ *
+ * Displays the raw X/Y/Z accelerometer values and the derived
+ * magnitude in a clean, readable card.
+ *
+ * @param {{x: number, y: number, z: number}} data - accelerometer sample
+ * @param {number} magnitude - derived magnitude of the vector
  */
 export default function SensorReadout({ data, magnitude }) {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>Live Accelerometer Data</Text>
+
       <View style={styles.row}>
         <AxisValue label="X" value={data.x} />
         <AxisValue label="Y" value={data.y} />
         <AxisValue label="Z" value={data.z} />
       </View>
+
       <View style={styles.magnitudeRow}>
         <Text style={styles.magnitudeLabel}>Magnitude</Text>
         <Text style={styles.magnitudeValue}>{magnitude.toFixed(3)} g</Text>

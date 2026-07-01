@@ -116,7 +116,7 @@ MotionTrackerApp/
 - Weekly/monthly history aggregation and goal-setting.
 
 ## Author
-[Your Name]
+Dontrez Henley
 
 ## Changelog
 - v1.0 — Initial release with accelerometer tracking, compass, and step history.
